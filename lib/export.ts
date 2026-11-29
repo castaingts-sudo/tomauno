@@ -4,11 +4,17 @@ const cell = (s: unknown) => String(s ?? "").replace(/\|/g, "\\|").replace(/\n/g
 const table = (headers: string[], rows: unknown[][]) =>
   [`| ${headers.join(" | ")} |`, `| ${headers.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n");
 
-export function toMarkdown({ paquete: p }: Proyecto): string {
+export function toMarkdown({ paquete: p, brief: b }: Proyecto): string {
   const r = p.resumen;
+  const idea = [
+    b?.idea?.trim() && `## Idea original del cliente${b.archivo ? ` (${b.archivo})` : ""}\n\n${b.idea.trim()}`,
+    b?.notas?.trim() && `**Notas:** ${b.notas.trim()}`,
+    b?.documento?.trim() && `### Brief completo\n\n${b.documento.trim()}`,
+  ].filter(Boolean) as string[];
   return [
     `# ${r.titulo}`,
     `> ${r.logline}`,
+    ...idea,
     `**Objetivo:** ${r.objetivo}  \n**Público:** ${r.publico}  \n**Tono:** ${r.tono}  \n**Duración:** ${r.duracion}  \n**Formato:** ${r.formato}`,
     `**Referencias:** ${r.referencias.join("; ")}`,
     `## Guion audiovisual`,
