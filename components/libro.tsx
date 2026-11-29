@@ -515,6 +515,23 @@ function Resumen({ p, b, tiempos, total, irA, tab, edit, set }: { p: Paquete; b:
   ];
   return (
     <Sec id="resumen" tab={tab} kicker="Visión general" titulo="Resumen">
+      {(b.idea?.trim() || b.documento?.trim()) && (
+        <div className="card lb-idea">
+          <span className="lb-lab">Idea original del cliente{b.archivo ? ` · ${b.archivo}` : ""}</span>
+          {b.idea?.trim() && <p className="lb-p lb-idea-txt">{b.idea.trim()}</p>}
+          {b.notas?.trim() && (
+            <p className="lb-p lb-idea-txt">
+              <b>Notas:</b> {b.notas.trim()}
+            </p>
+          )}
+          {b.documento?.trim() && (
+            <details className="lb-idea-doc">
+              <summary>Ver el brief completo{b.archivo ? ` (${b.archivo})` : ""}</summary>
+              <p className="lb-p lb-idea-txt">{b.documento.trim()}</p>
+            </details>
+          )}
+        </div>
+      )}
       <div className="lb-stats">
         {stats.map(([k, v, s, t]) => (
           <button key={k} type="button" className="lb-stat" onClick={() => irA(t)}>

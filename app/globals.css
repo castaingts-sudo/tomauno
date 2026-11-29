@@ -609,6 +609,11 @@ div.ed { display: block; }
 .lb-brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .lb-brief .card { margin: 0; }
 .lb-p, .lb-brief .card div { font-size: 14.5px; line-height: 1.55; }
+.lb-idea { margin: 0 0 14px; border-left: 3px solid var(--accent, #f5a524); }
+.lb-idea-txt { white-space: pre-wrap; margin: 8px 0 0; }
+.lb-idea-doc { margin-top: 10px; }
+.lb-idea-doc summary { cursor: pointer; font-size: 13px; opacity: .8; }
+.lb-idea-doc .lb-idea-txt { max-height: 420px; overflow: auto; }
 .lb-refs { margin-top: 12px; }
 .lb-refs ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
 
